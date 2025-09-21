@@ -1,0 +1,1116 @@
+.container {
+      max-width: 100%; /* both navbar & image same width */
+      margin: 0 auto;
+    }
+
+    .header {
+      background-color: deeppink;
+      display: flex;
+      justify-content: space-between; 
+      align-items: center;  
+      padding: 10px 40px;  
+      color: white;
+      position: sticky;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+    }
+
+    .part1 {
+      font-size: 50px;
+      font-style: italic;
+    }
+    .part2 {
+      display: flex;
+      gap: 25px;
+    }
+    .part2 a {
+      color: white;
+      text-decoration: none;
+    }
+    .part2 a:hover {
+      text-decoration: underline;
+      color: black;
+    }
+    .part3 {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .part3 h4 {
+      margin: 0;
+      font-size: 16px;
+    }
+    .hamburger {
+  display: none;
+  font-size: 30px;
+  cursor: pointer;
+  color: white;
+}
+
+#menu-toggle {
+  display: none; /* hide checkbox */
+}
+
+    /* ✅ HERO SLIDER FIXED */
+    .hero-section {
+  position: relative;   /* arrows are placed relative to full section */
+  width: 100%;
+  height: 600px;
+  background: url("https://i.pinimg.com/736x/76/73/82/767382b3c507ecd89be0f4b786c6521e.jpg") 
+              center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+ .hero-slider {
+      display: flex;
+      align-items: center;
+      position: relative;
+      width: 100%;
+      max-width: 1000px;
+    }
+/* ✅ Auto Slide Animation */
+.hero-slides {
+  display: flex;
+  width: calc(200% + 60px);   /* 2 slides + bigger gap */
+  animation: slideShow 8s infinite;
+  column-gap: 860px;                  /* more distance between slides */
+}
+
+.hero-data {
+  flex: 0 0 calc(100% - 60px); /* adjust width minus gap */
+  max-width: 40%;              /* ✅ smaller box size */
+  margin: 0 auto;              /* center each box */
+  text-align: center;
+  background: white;           
+  color: #333;
+  padding: 25px;
+  
+}
+
+/* ✅ Different background for each slide if you want */
+.hero-data:nth-child(1) {
+  background: white /* slight transparency */
+}
+
+.hero-data:nth-child(2) {
+  background: white /* light pink */
+}
+
+@keyframes slideShow {
+  0%   { transform: translateX(0%); }
+  40%  { transform: translateX(0%); }
+  50%  { transform: translateX(-100%); }
+  90%  { transform: translateX(-100%); }
+  100% { transform: translateX(0%); }
+}
+
+
+    .hero-data h2 {
+      margin-bottom: 15px;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    }
+
+    .hero-data p {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .hero-data .btn {
+      background: deeppink;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .hero-data .btn:hover {
+      background: black;
+    }
+
+
+/* Arrows specific to hero-section */
+.hero-section .arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 22px;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+  z-index: 10;
+  border: none;
+ border: 2px solid #e91e63;   /* pink border */
+  background: transparent;      /* transparent circle */
+  color: #e91e63;
+}
+
+.hero-section .arrow.left {
+  left: 20px;   /* ✅ stick to left edge of hero-section */
+}
+
+.hero-section .arrow.right {
+  right: 20px;  /* ✅ stick to right edge of hero-section */
+}
+
+.hero-section .arrow:hover {
+  background: black;
+}
+    /* White overlay sections */
+    .white-section {
+      background: #fff; 
+      width: 100%;
+      padding: 80px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Gallery */
+    .style {
+      text-align: center;
+      margin: 50px auto;
+      max-width: 1000px;
+      margin-top: 150px;
+    }
+    .style h1 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      font-weight: bold;
+      position: relative;
+    }
+    .style h1::after {
+      content: "";
+      display: block;
+      width: 100px;
+      height: 2px;
+      background: black;
+      margin: 10px auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 80px;
+    }
+    .grid-item {
+      position: relative;
+      overflow: hidden;
+    }
+    .grid-item img {
+      width: 100%;
+      display: block;
+      transition: 0.5s ease;
+    }
+    .grid-item .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(54, 30, 30, 0.5); 
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 22px;
+      opacity: 0;              
+    }
+    .grid-item:hover img {
+      transform: scale(1.1);  
+    }
+    .grid-item:hover .overlay {
+      opacity: 1;              
+    }
+    .style>.btn {
+      margin-top: 40px;
+      color:white;
+      background-color: deeppink;
+      height: 60px;
+      width: 200px;
+    }
+    .style >.btn:hover {
+      background-color: black;
+      color:white;
+    }
+
+    /* Blog */
+     .Blog {
+  text-align: center;
+  margin: 50px auto;
+  max-width: 1000px;
+  margin-top: 30px;
+}
+.Blog h2 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  font-weight: bold;
+  position: relative;
+}
+
+.Blog h2::after {
+  content: "";
+  display: block;
+  width: 100px;
+  height: 2px;
+  background: black;
+  margin: 10px auto;
+
+}
+.grid1 {
+  display: grid;
+  grid-template-columns: 1fr 1fr; 
+  gap: 30px;
+  margin-top: 50px;
+  padding: 40px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  align-items: center;
+  max-width: 1000px;
+  margin: 80px auto; /* center horizontally */
+}
+
+.side-image {
+  overflow: hidden;
+}
+
+.side-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.5s ease;
+}
+.side-image:hover img {
+  transform: scale(1.5); /* zoom */
+}
+.text {
+  text-align: left;
+}
+.text h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+.text .meta {
+  font-size: 14px;
+  color: gray;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+.text p {
+  font-size: 15px;
+  color: #333;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+.text .btn {
+  background: deeppink;
+  color: #fff;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.text .btn:hover {
+  background: black;
+}
+
+
+    /* About */
+    .AboutUs {
+      display: grid;
+      grid-template-columns: 1fr 1fr; 
+      gap: 30px;
+      margin-top: 10px;
+      padding: 0 200px 2px 0;
+    }
+    .side-image2 img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .text2 h2 {
+      font-size: 35px;
+      margin-bottom: 10px;
+    }
+    .text2 h2::after {
+      content: " ";
+      display: block;
+      width: 130px;
+      height: 2px;
+      background: black;
+    }
+    .text2 p {
+      font-size: 15px;
+      color: #333;
+      margin-top: 60px;
+      line-height: 1.6;
+      width: 100%;
+    }
+    .text2 .btn {
+      background: deeppink;
+      color: #fff;
+      border: none;
+      padding: 12px 25px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+    .text2 .btn:hover {
+      background: black;
+    }
+
+    /* Contact */
+    .contact-section {
+      text-align: center;
+      padding: 50px 10px;
+    }
+    .contact-section h2 {
+      font-size: 40px;
+      text-transform: uppercase;
+      font-weight: bold;
+      margin-bottom: 100px;
+      position: relative;
+      display: inline-block;
+    }
+    .contact-section h2::after {
+      content: "";
+      display: block;
+      width: 100px;
+      height: 2px;
+      background: black;
+      margin: 8px auto 0;
+    }
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 20px;
+      row-gap: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    form input,
+    form select {
+      padding: 12px;
+      font-size: 16px;
+      border: 1px solid #4b0082;
+      border-radius: 5px;
+      outline: none;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    button {
+      grid-column: span 2;
+      justify-self: center;
+      padding: 14px 40px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      background: deeppink;
+      color: white;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s ease;
+    }
+    button:hover {
+      background: black;
+    }
+
+    /* Testimonial */
+.testimonial-section {
+  position: relative;
+  background: url("https://i.pinimg.com/736x/76/73/82/767382b3c507ecd89be0f4b786c6521e.jpg")
+              center/cover no-repeat fixed;
+  background-attachment: fixed;
+  padding: 80px 20px;
+  color: #fff;   /* text looks clear */
+  z-index: 1;
+}
+
+/* Dark overlay for readability */
+.testimonial-section::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);  /* semi-transparent */
+  z-index: -1;
+}
+
+.testimonial-container {
+  max-width: 1200px;
+  margin: auto;
+  position: relative;
+  z-index: 2;  /* above overlay */
+}
+
+.testimonial-header h2 {
+  font-size: 28px;
+  font-weight: bold;
+  color: #e91e63;
+  margin-bottom: 10px;
+}
+
+.testimonial-header p {
+  max-width: 400px;
+  font-size: 15px;
+  color: #fff;
+}
+
+.testimonial-slider {
+  display: flex;
+  align-items: center;
+  position: relative;
+  margin-top: 30px;
+}
+
+.slides {
+  display: flex;
+  overflow: hidden;
+  scroll-behavior: smooth;
+  width: 100%;
+  align-items: stretch;
+  justify-content: center;   /* ✅ center the whole slides container */
+  gap: 30px;                 /* ✅ spacing instead of margins */
+}
+
+.testimonial-card {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  flex: 0 0 300px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  color: #333;
+  margin: 0;                 /* ✅ remove side margins (handled by gap) */
+}
+
+
+.testimonial-card p {
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+}
+
+.profile img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-right: 15px;
+}
+
+/* ✅ Arrow Buttons (fixed) */
+.testimonial-section .arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid #e91e63;   /* pink border */
+  background: transparent;      /* transparent circle */
+  color: #e91e63;              /* arrow color pink */
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.3s;
+  z-index: 5;
+}
+
+.testimonial-section .arrow.left {
+  left: 20px;
+}
+
+.testimonial-section .arrow.right {
+  right: 20px;
+}
+
+.testimonial-section .arrow:hover {
+  background: #e91e63;  /* fill on hover */
+  color: #fff;
+}
+/* Footer with same Parallax */
+.footer {
+  position: relative;
+  background: url("https://i.pinimg.com/736x/76/73/82/767382b3c507ecd89be0f4b786c6521e.jpg")
+              center/cover no-repeat fixed;
+  background-attachment: fixed;
+  color: white;
+  padding: 60px 20px 20px;
+  font-family: Arial, sans-serif;
+  z-index: 1;
+}
+
+/* Overlay for footer */
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: black; /* darker for footer */
+  z-index: -1;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  position: relative;
+  z-index: 2;
+}
+
+.footer-column h3 {
+  margin-bottom: 20px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.footer-column p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #ccc;
+  margin-bottom: 10px;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 8px;
+}
+
+.footer-column ul li a {
+  font-size: 14px;
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.footer-column ul li a:hover {
+  color: deeppink;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 40px;
+  border-top: 1px solid #444;
+  padding-top: 20px;
+  font-size: 14px;
+  color: #bbb;
+  position: relative;
+  z-index: 2;
+}
+    /* ✅ Responsive Styles */
+/* Mobile View */
+@media (min-width: 320px) and (max-width: 425px){
+.header {
+                display: flex;
+                justify-content: space-between;
+                /* logo left, hamburger right */
+                align-items: center;
+                background: deeppink;
+                padding: 10px 15px;
+            }
+
+            .header .logo {
+                font-size: 24px;
+                font-weight: bold;
+                color: white;
+            }
+
+            .part2 {
+                display: none;
+                flex-direction: column;
+                background: deeppink;
+                width: 100%;
+                text-align: center;
+                padding: 15px 0;
+            }
+
+            .part2 a {
+                display: block;
+                padding: 10px 0;
+                font-size: 18px;
+                color: white;
+            }
+
+            .part3 {
+                display: none;
+                flex-direction: column;
+                background: deeppink;
+                width: 100%;
+                text-align: center;
+                padding: 10px 0;
+            }
+
+            .part3 a {
+                display: block;
+                padding: 10px 0;
+                font-size: 18px;
+                color: white;
+            }
+
+            .hamburger {
+                display: block;
+                font-size: 28px;
+                color: white;
+                cursor: pointer;
+            }
+
+            /* ✅ Show menu (both part2 + part3) when checkbox is checked */
+            #menu-toggle:checked~.part2,
+            #menu-toggle:checked~.part3 {
+                display: flex;
+            }
+
+            /* Stop sliding */
+            .hero-slides {
+                display: flex;
+                width: 100%;
+                /* for 2 slides */
+                animation: slideHero 6s infinite;
+                column-gap: 35px;
+            }
+
+            @keyframes slideHero {
+                0% {
+                    transform: translateX(0%);
+                }
+
+                40% {
+                    transform: translateX(0%);
+                }
+
+                50% {
+                    transform: translateX(-100%);
+                }
+
+                90% {
+                    transform: translateX(-100%);
+                }
+
+                100% {
+                    transform: translateX(0%);
+                }
+            }
+
+            /* Style for the single fixed box */
+            .hero-data:nth-child(1),
+            .hero-data:nth-child(2) {
+                background: rgba(255, 255, 255, 0.5);
+                /* ✅ same transparency */
+                text-align: center;
+                max-width: 90%;
+                padding: 20px;
+            }
+
+            .hero-section .arrow {
+                display: none;
+                /* ✅ hide arrows */
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                padding: 0, 20px;
+            }
+
+            form {
+                grid-template-columns: 1fr;
+                /* single column */
+                max-width: 100%;
+                padding: 0 15px;
+            }
+
+            button {
+                grid-column: span 1;
+                width: 100%;
+            }
+
+            .style h1,
+            .Blog h2,
+            .contact-section h2 {
+                font-size: 22px;
+            }
+
+            .AboutUs {
+                padding: 10px;
+            }
+
+            .text2 h2 {
+                font-size: 26px;
+            }
+
+            .text2 p {
+                font-size: 14px;
+            }
+
+            .slides {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .slides {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .testimonial-card {
+                flex: 0 0 90%;
+                row-gap: 10px;
+                margin: 15px auto;
+            }
+
+            .testimonial-card1 {
+                text-align: center;
+                margin-bottom: 20px;
+            }
+
+            .testimonial-section .arrow {
+                display: none;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: left !important;
+            }
+
+            .footer-column {
+                text-align: left !important;
+            }
+
+            .footer-bottom {
+                text-align: left !important;
+            }
+        }
+
+        /* Small Mobile View */
+        @media (max-width: 440px) {
+            .header {
+    position: relative;              /* needed for absolute menus */
+    display: flex;
+    justify-content: space-between;  /* logo left, hamburger right */
+    align-items: center;
+    background: deeppink;
+    padding: 10px 15px;
+    
+  }
+
+  /* hide the checkbox visually but keep it usable */
+  #menu-toggle {
+    position: absolute;
+    left: -9999px;   /* safer than display:none for older browsers */
+  }
+
+  .part1 {
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+  }
+
+  .hamburger {
+    display: block;
+    font-size: 28px;
+    color: deeppink;     /* hamburger symbol color */
+    background: white;   /* white background */
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    z-index: 2000;       /* stay above the dropdown when opened */
+  }
+
+  /* Keep nav panels out of the header flow — absolutely positioned below header */
+  .part2, .part3 {
+    display: none;           /* hidden by default */
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;               /* immediately below header */
+    flex-direction: column;
+    background: deeppink;
+    text-align: center;
+    padding: 10px 0;
+    z-index: 1500;
+  }
+
+  .part2 a {
+    display: block;
+    padding: 10px 0;
+    font-size: 18px;
+    color: white;
+    text-decoration: none;
+  }
+
+  .part3 {
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    padding: 8px 0;
+  }
+
+  /* show both parts when checkbox is checked */
+  #menu-toggle:checked ~ .part2,
+  #menu-toggle:checked ~ .part3 {
+    display: flex;
+  }
+
+            /* Hero */
+            .hero-section {
+                height: 450px;
+                padding: 10px;
+            }
+
+            .hero-data {
+                flex: 0 0 80%;
+                margin: 0 auto;
+            }
+
+            .arrow {
+                width: 35px;
+                height: 35px;
+                font-size: 16px;
+            }
+
+            /* Gallery */
+            .grid {
+                grid-template-columns: 1fr;
+                margin: 20px;
+            }
+
+            /* Blog */
+            .grid1 {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            /* About */
+            .AboutUs {
+                grid-template-columns: 1fr;
+                padding: 0 20px;
+            }
+
+            /* Contact */
+            form {
+                grid-template-columns: 1fr;
+            }
+
+            /* Testimonials */
+            .testimonial-card {
+                flex: 0 0 90%;
+                margin: 0 auto;
+            }
+
+            .testimonial-slider {
+                flex-direction: column;
+            }
+
+            /* Footer */
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+/* ✅ Tablet View (769px – 1024px) */
+/* ✅ Tablet View (769px – 1024px) */
+@media (min-width: 425px) and (max-width: 769px) {
+  /* Navbar same as mobile */
+   .header {
+    position: relative;              /* needed for absolute menus */
+    display: flex;
+    justify-content: space-between;  /* logo left, hamburger right */
+    align-items: center;
+    background: deeppink;
+    padding: 10px 15px;
+    
+  }
+
+  /* hide the checkbox visually but keep it usable */
+  #menu-toggle {
+    position: absolute;
+    left: -9999px;   /* safer than display:none for older browsers */
+  }
+
+  .part1 {
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+  }
+
+  .hamburger {
+    display: block;
+    font-size: 28px;
+    color: deeppink;     /* hamburger symbol color */
+    background: white;   /* white background */
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    z-index: 2000;       /* stay above the dropdown when opened */
+  }
+
+  /* Keep nav panels out of the header flow — absolutely positioned below header */
+  .part2, .part3 {
+    display: none;           /* hidden by default */
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;               /* immediately below header */
+    flex-direction: column;
+    background: deeppink;
+    text-align: center;
+    padding: 10px 0;
+    z-index: 1500;
+  }
+
+  .part2 a {
+    display: block;
+    padding: 10px 0;
+    font-size: 18px;
+    color: white;
+    text-decoration: none;
+  }
+
+  .part3 {
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    padding: 8px 0;
+  }
+
+  /* show both parts when checkbox is checked */
+  #menu-toggle:checked ~ .part2,
+  #menu-toggle:checked ~ .part3 {
+    display: flex;
+  }
+  .hero-section .arrow {
+                display: none;
+                /* ✅ hide arrows */
+            }
+
+
+            .hero-data:nth-child(1),
+            .hero-data:nth-child(2) {
+                background: rgba(255, 255, 255, 0.5);
+                /* ✅ same transparency */
+                text-align: center;
+                max-width: 38%;
+                padding: 20px;
+            }
+  /* ✅ About Us Section Fix */
+.AboutUs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;  /* image left, text right */
+  align-items: stretch;            /* make them same height */
+  gap: 20px;
+  padding: 20px;
+}
+
+.AboutUs img {
+  width: 100%;
+  height: 100%;      /* take full height */
+  object-fit: cover; /* crop nicely without distortion */
+  border-radius: 5px;
+}
+
+.AboutUs .about-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;  /* center text vertically */
+}
+
+.AboutUs .about-text h2 {
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.AboutUs .about-text p {
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.AboutUs .about-text button {
+  align-self: flex-start;
+  background: deeppink;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+
+   .testimonial-slider {
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+  }
+
+  .slides {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .testimonial-card {
+    flex: 0 0 calc(33.33% - 20px);
+    max-width: 250px;
+    margin: 0;
+  }
+
+  /* ✅ Reduce text size */
+  .testimonial-card p {
+    font-size: 13px;
+    line-height: 1.4;  /* tighter spacing */
+  }
+
+  .testimonial-card h4 {
+    font-size: 14px;
+  }
+
+  .testimonial-card span {
+    font-size: 12px;
+  }
+
+  /* ✅ Hide arrows in tablet view */
+  .testimonial-section .arrow {
+    display: none;
+  }
+
+  /* ✅ Footer 2-column layout */
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns */
+    gap: 30px;
+  }
+
+  .footer-column {
+    text-align: left;
+  }
+
+  .footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+  }
+}
